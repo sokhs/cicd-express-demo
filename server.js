@@ -56,7 +56,7 @@ app.get('/users', (req, res) => {
 });
 
 app.get('/users/:id', (req, res) => {
-  const user = users.find(u => u.id === parseInt(req.params.id));
+  const user = users.find(u => u.id === Number.parseInt(req.params.id));
   if (!user) {
     return res.status(404).json({ error: 'User not found' });
   }
