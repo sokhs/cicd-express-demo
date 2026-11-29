@@ -47,7 +47,7 @@ jobs:
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
-          SONAR_TOKEN: ${{ secret.SONAR_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       # Step 6: Show success message
       - name: Success
