@@ -2,7 +2,7 @@ name: CI Pipeline
 
 # Trigger on push and pull request to main branch
 on:
-  push: 
+  push:
     branches: [main]
   pull_request:
     branches: [main]
@@ -25,19 +25,29 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-      
+          cache: "npm"
+
       # Step 3: Install dependencies
       - name: Install dependencies
         run: npm ci
 
       # Step 4: Run linter
-      - name: Run linter 
+      - name: Run linter
         run: npm run lint
 
       # Step 5: Run tests
-      - name: Run tests 
-        run: npm test 
+      - name: Run tests
+        run: npm test
+
+      # Step: Run tests with coverage
+      - name: Run tests with Coverage
+        run: npm test:coverage
+
+      # Step : SonarQube Scan
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secret.SONAR_TOKEN }}
 
       # Step 6: Show success message
       - name: Success
