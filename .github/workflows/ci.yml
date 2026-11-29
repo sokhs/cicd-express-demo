@@ -37,11 +37,11 @@ jobs:
 
       # Step 5: Run tests
       - name: Run tests
-        run: npm test
+        run: npm run test
 
       # Step: Run tests with coverage
       - name: Run tests with Coverage
-        run: npm test:coverage
+        run: npm run test:coverage
 
       # Step : SonarQube Scan
       - name: SonarQube Scan
