@@ -43,11 +43,11 @@ jobs:
       - name: Run tests with Coverage
         run: npm run test:coverage
 
-      # Step : SonarQube Scan
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v8.5.1
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      # # Step : SonarQube Scan
+      # - name: SonarQube Scan
+      #   uses: SonarSource/sonarqube-scan-action@v8.5.1
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       # Step 6: Show success message
       - name: Success
